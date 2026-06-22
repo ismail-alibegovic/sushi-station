@@ -1,0 +1,2243 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sushi Station Sarajevo — svježi sushi na Koševu</title>
+<meta name="description" content="Sushi Station Sarajevo — sushi, poke bowl i azijska jela na adresi Koševo 17. Dostava preko Korpa.ba, narudžbe i rezervacije na +387 60 33 88 438.">
+
+<!-- ============ FONTS ============ -->
+<!-- Fraunces: editorial serif with SOFT/WONK axes for character -->
+<!-- Manrope: clean grotesk for body (NOT Inter/Roboto) -->
+<!-- Pacifico: rounded hand-painted script for the "Sushi" wordmark in the logo badge -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Manrope:wght@300..800&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   SUSHI STATION SARAJEVO — single-file demo
+   Color system, typography, layout — all defined here.
+   Swap photography + Korpa.ba link later; everything else is production-ready.
+   ============================================================ */
+
+/* ---------- DESIGN TOKENS — STRICT, NO SUBSTITUTIONS ---------- */
+:root {
+  --sushi-black: #0A0A0A;        /* primary background, near-true black */
+  --sushi-charcoal: #161616;      /* secondary surface */
+  --sushi-white: #F8F6F2;         /* warm off-white for text on dark */
+  --sushi-red: #C81E2C;           /* signature red accent */
+  --sushi-red-deep: #8C0F1A;      /* red hover/shadow state */
+  --sushi-cream: #EFE6D8;         /* warm neutral for menu cards */
+  --sushi-brick: #2A1815;         /* very dark warm brown for ambient warmth */
+  --sushi-steel: #1F1F1F;         /* brushed-steel-cool divider */
+
+  /* Typography */
+  --font-display: "Fraunces", "Times New Roman", serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --font-script: "Pacifico", cursive;
+
+  /* Layout */
+  --maxw: 1240px;
+  --pad-x: clamp(20px, 5vw, 64px);
+  --header-h: 72px;
+
+  /* Ambient warm shadow (brick/wood, not cold) */
+  --shadow-warm: 0 24px 60px -20px rgba(60, 20, 10, 0.55);
+  --shadow-card: 0 12px 32px -12px rgba(0,0,0,0.65);
+}
+
+/* ---------- RESET ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font-family: var(--font-body);
+  background: var(--sushi-black);
+  color: var(--sushi-white);
+  line-height: 1.6;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+ul { list-style: none; }
+
+::selection { background: var(--sushi-red); color: var(--sushi-white); }
+
+/* ---------- FILM GRAIN OVERLAY (very low opacity, performant) ---------- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   HEADER / NAV
+   ============================================================ */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--header-h);
+  z-index: 1000;
+  background: rgba(10, 10, 10, 0.78);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid rgba(248, 246, 242, 0.06);
+  transition: background 0.3s ease;
+}
+.site-header.scrolled {
+  background: rgba(10, 10, 10, 0.94);
+}
+.nav-inner {
+  max-width: var(--maxw);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* Logo lockup — small badge + wordmark */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.nav-logo .badge { width: 42px; height: 42px; }
+.nav-logo .wordmark {
+  font-family: var(--font-script);
+  font-size: 22px;
+  color: var(--sushi-white);
+  line-height: 1;
+  letter-spacing: 0.5px;
+}
+.nav-logo .wordmark small {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 8px;
+  letter-spacing: 0.3em;
+  color: var(--sushi-red);
+  font-weight: 600;
+  margin-top: 2px;
+  text-transform: uppercase;
+}
+
+/* Desktop nav links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.nav-links a {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sushi-white);
+  opacity: 0.85;
+  position: relative;
+  padding: 6px 0;
+  transition: opacity 0.2s, color 0.2s;
+}
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 0; height: 1.5px;
+  background: var(--sushi-red);
+  transition: width 0.25s ease;
+}
+.nav-links a:hover { opacity: 1; }
+.nav-links a:hover::after { width: 100%; }
+
+/* Right cluster: lang toggle + order CTA */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* BS/EN pill switch */
+.lang-toggle {
+  display: inline-flex;
+  background: var(--sushi-charcoal);
+  border: 1px solid rgba(248,246,242,0.1);
+  border-radius: 999px;
+  padding: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.lang-toggle button {
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--sushi-white);
+  opacity: 0.55;
+  transition: all 0.2s;
+}
+.lang-toggle button.active {
+  background: var(--sushi-red);
+  color: var(--sushi-white);
+  opacity: 1;
+}
+
+/* Order CTA */
+.btn-order {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--sushi-red);
+  color: var(--sushi-white);
+  padding: 11px 22px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background 0.2s, transform 0.15s;
+  white-space: nowrap;
+}
+.btn-order:hover {
+  background: var(--sushi-red-deep);
+  transform: translateY(-1px);
+}
+.btn-order svg { width: 14px; height: 14px; }
+
+/* Mobile hamburger */
+.nav-burger {
+  display: none;
+  width: 40px; height: 40px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+.nav-burger span {
+  display: block;
+  width: 22px; height: 2px;
+  background: var(--sushi-white);
+  transition: transform 0.3s, opacity 0.2s;
+}
+.nav-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-burger.open span:nth-child(2) { opacity: 0; }
+.nav-burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile slide-down menu */
+.mobile-menu {
+  position: fixed;
+  top: var(--header-h);
+  left: 0; right: 0;
+  background: var(--sushi-black);
+  border-bottom: 1px solid rgba(248,246,242,0.08);
+  padding: 24px var(--pad-x) 32px;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 999;
+  animation: slideDown 0.3s ease;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  padding: 14px 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  border-bottom: 1px solid rgba(248,246,242,0.06);
+}
+.mobile-menu .btn-order { margin-top: 16px; justify-content: center; }
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 var(--pad-x) clamp(60px, 8vw, 110px);
+  overflow: hidden;
+}
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-media img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(0.78) saturate(1.05) contrast(1.05);
+}
+/* Warm dark scrim — heavier at bottom for text legibility, with red tint at edges */
+.hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.15) 35%, rgba(10,10,10,0.92) 100%),
+    radial-gradient(ellipse at top right, rgba(200, 30, 44, 0.12), transparent 55%);
+}
+
+/* Floating est. 2018 stamp badge */
+.hero-stamp {
+  position: absolute;
+  top: clamp(90px, 14vh, 140px);
+  right: clamp(20px, 6vw, 80px);
+  width: clamp(90px, 11vw, 130px);
+  z-index: 3;
+  opacity: 0.92;
+  animation: spinSlow 60s linear infinite;
+}
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+.hero-stamp svg { width: 100%; height: auto; }
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 880px;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--sushi-red);
+  margin-bottom: 28px;
+}
+.hero-eyebrow::before {
+  content: "";
+  width: 36px; height: 1px;
+  background: var(--sushi-red);
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 9.5vw, 132px);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  font-variation-settings: "SOFT" 30, "WONK" 0;
+  margin-bottom: 28px;
+  color: var(--sushi-white);
+}
+.hero-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--sushi-red);
+  font-variation-settings: "SOFT" 80, "WONK" 1;
+}
+.hero-sub {
+  font-size: clamp(16px, 2vw, 20px);
+  max-width: 560px;
+  color: rgba(248, 246, 242, 0.82);
+  margin-bottom: 40px;
+  line-height: 1.55;
+}
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 32px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: all 0.25s ease;
+}
+.btn-primary {
+  background: var(--sushi-red);
+  color: var(--sushi-white);
+}
+.btn-primary:hover {
+  background: var(--sushi-red-deep);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-warm);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--sushi-white);
+  border: 1px solid rgba(248,246,242,0.3);
+}
+.btn-ghost:hover {
+  border-color: var(--sushi-white);
+  background: rgba(248,246,242,0.06);
+}
+
+/* Scroll indicator */
+.hero-scroll {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: rgba(248,246,242,0.5);
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+  display: none;
+}
+@media (min-height: 720px) { .hero-scroll { display: block; } }
+
+/* ============================================================
+   TRUST STRIP
+   ============================================================ */
+.trust {
+  background: var(--sushi-charcoal);
+  border-top: 1px solid rgba(248,246,242,0.06);
+  border-bottom: 1px solid rgba(248,246,242,0.06);
+  padding: 22px var(--pad-x);
+}
+.trust-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+.trust-badge {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 4px;
+}
+.trust-badge .icon {
+  flex-shrink: 0;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--sushi-red);
+  display: grid;
+  place-items: center;
+  color: var(--sushi-red);
+}
+.trust-badge .icon svg { width: 18px; height: 18px; }
+.trust-badge .label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(248,246,242,0.5);
+  margin-bottom: 2px;
+}
+.trust-badge .value {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--sushi-white);
+  line-height: 1.2;
+}
+.trust-badge .value strong { color: var(--sushi-red); }
+
+/* ============================================================
+   SECTION SHELL
+   ============================================================ */
+section.block {
+  padding: clamp(72px, 10vw, 140px) var(--pad-x);
+  position: relative;
+}
+.section-inner { max-width: var(--maxw); margin: 0 auto; }
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--sushi-red);
+  margin-bottom: 20px;
+}
+.section-eyebrow::before {
+  content: "";
+  width: 28px; height: 1px;
+  background: var(--sushi-red);
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 6vw, 76px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+  font-variation-settings: "SOFT" 30;
+}
+.section-title em {
+  font-style: italic;
+  color: var(--sushi-red);
+  font-variation-settings: "SOFT" 80, "WONK" 1;
+}
+.section-intro {
+  max-width: 620px;
+  font-size: clamp(15px, 1.6vw, 18px);
+  color: rgba(248,246,242,0.72);
+  margin-bottom: 56px;
+}
+
+/* Thin red rule separator */
+.rule {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--sushi-red) 30%, var(--sushi-red) 70%, transparent);
+  opacity: 0.4;
+}
+
+/* ============================================================
+   MENU PREVIEW
+   ============================================================ */
+.menu-section {
+  background: var(--sushi-black);
+  position: relative;
+}
+/* Subtle brick texture accent */
+.menu-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 60px, rgba(248,246,242,0.015) 60px 61px),
+    repeating-linear-gradient(90deg, transparent 0 120px, rgba(248,246,242,0.015) 120px 121px);
+  pointer-events: none;
+}
+
+/* Tab switcher */
+.menu-tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  margin-bottom: 48px;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+.menu-tabs::-webkit-scrollbar { display: none; }
+.menu-tab {
+  flex-shrink: 0;
+  padding: 14px 22px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(248,246,242,0.5);
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+.menu-tab:hover { color: var(--sushi-white); }
+.menu-tab.active {
+  color: var(--sushi-white);
+  border-bottom-color: var(--sushi-red);
+}
+
+/* Menu grid */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+.menu-card {
+  background: var(--sushi-cream);
+  color: var(--sushi-black);
+  padding: 28px 26px;
+  border-radius: 4px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.menu-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: var(--sushi-red);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.3s ease;
+}
+.menu-card:hover {
+  transform: translateY(-4px);
+}
+.menu-card:hover::before { transform: scaleY(1); }
+.menu-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+.menu-card .item-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--sushi-black);
+}
+.menu-card .item-price {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--sushi-red);
+  white-space: nowrap;
+}
+.menu-card .item-desc {
+  font-size: 13.5px;
+  color: rgba(10,10,10,0.7);
+  line-height: 1.55;
+  flex-grow: 1;
+}
+.menu-card .item-tag {
+  align-self: flex-start;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--sushi-red-deep);
+  padding: 4px 10px;
+  border: 1px solid rgba(140,15,26,0.3);
+  border-radius: 999px;
+}
+
+.menu-foot {
+  margin-top: 56px;
+  text-align: center;
+}
+.menu-foot .btn { margin: 0 auto; }
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about-section { background: var(--sushi-charcoal); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 6vw, 90px);
+  align-items: center;
+}
+.about-photo {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow: var(--shadow-warm);
+}
+.about-photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: saturate(1.05) contrast(1.05);
+}
+.about-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(10,10,10,0.5) 100%);
+}
+.about-photo .photo-stamp {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  z-index: 2;
+  width: 64px;
+  opacity: 0.9;
+}
+.about-photo .photo-stamp svg { width: 100%; }
+
+.about-text .section-title { font-size: clamp(34px, 5vw, 64px); }
+.about-text p {
+  font-size: 16px;
+  line-height: 1.75;
+  color: rgba(248,246,242,0.78);
+  margin-bottom: 20px;
+}
+.about-quote {
+  border-left: 3px solid var(--sushi-red);
+  padding: 8px 0 8px 24px;
+  margin: 32px 0;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--sushi-white);
+  font-variation-settings: "SOFT" 60, "WONK" 1;
+}
+
+/* ============================================================
+   GALLERY
+   ============================================================ */
+.gallery-section { background: var(--sushi-black); }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 180px;
+  gap: 14px;
+}
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--sushi-brick);
+}
+.gallery-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+  filter: saturate(1.05);
+}
+.gallery-item:hover img { transform: scale(1.06); }
+.gallery-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(10,10,10,0.55) 100%);
+}
+.gallery-item .caption {
+  position: absolute;
+  bottom: 14px;
+  left: 16px;
+  z-index: 2;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--sushi-white);
+}
+/* Asymmetric spans */
+.gallery-item.g1 { grid-column: span 2; grid-row: span 2; }
+.gallery-item.g2 { grid-column: span 2; }
+.gallery-item.g3 { grid-column: span 1; }
+.gallery-item.g4 { grid-column: span 1; }
+.gallery-item.g5 { grid-column: span 4; grid-row: span 1; }
+
+/* ============================================================
+   LOCATION / CONTACT
+   ============================================================ */
+.contact-section { background: var(--sushi-charcoal); }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 5vw, 72px);
+}
+.contact-info { display: flex; flex-direction: column; gap: 28px; }
+.contact-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.contact-row .icon {
+  flex-shrink: 0;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--sushi-red);
+  display: grid;
+  place-items: center;
+  color: var(--sushi-red);
+}
+.contact-row .icon svg { width: 18px; height: 18px; }
+.contact-row .label {
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(248,246,242,0.5);
+  margin-bottom: 4px;
+}
+.contact-row .value {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--sushi-white);
+  line-height: 1.4;
+}
+.contact-row .value a:hover { color: var(--sushi-red); }
+.contact-row .sub {
+  font-size: 13px;
+  color: rgba(248,246,242,0.6);
+  margin-top: 2px;
+}
+
+/* Hours mini-table */
+.hours-table {
+  margin-top: 8px;
+  font-size: 14px;
+  border-top: 1px solid rgba(248,246,242,0.08);
+}
+.hours-table .row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(248,246,242,0.08);
+}
+.hours-table .row span:first-child { color: rgba(248,246,242,0.7); }
+.hours-table .row span:last-child { color: var(--sushi-white); font-weight: 600; }
+.hours-table .row.today { background: rgba(200,30,44,0.08); margin: 0 -10px; padding: 10px; border-radius: 4px; }
+.hours-table .row.today span:first-child { color: var(--sushi-red); }
+
+/* Social */
+.social-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+.social-row a {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--sushi-charcoal);
+  border: 1px solid rgba(248,246,242,0.15);
+  display: grid;
+  place-items: center;
+  color: var(--sushi-white);
+  transition: all 0.2s;
+}
+.social-row a:hover {
+  background: var(--sushi-red);
+  border-color: var(--sushi-red);
+  transform: translateY(-2px);
+}
+.social-row a svg { width: 18px; height: 18px; }
+
+/* Map placeholder — stylized dark block with red grid + pin */
+.contact-map {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  min-height: 380px;
+  background: #0d0d0d;
+  border: 1px solid rgba(248,246,242,0.08);
+}
+.contact-map svg { width: 100%; height: 100%; display: block; }
+.map-pin {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -100%);
+  z-index: 2;
+}
+.map-pin .pin-body {
+  width: 36px; height: 36px;
+  background: var(--sushi-red);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 8px 20px -4px rgba(200,30,44,0.6);
+  position: relative;
+}
+.map-pin .pin-body::after {
+  content: "";
+  position: absolute;
+  top: 28%; left: 28%;
+  width: 44%; height: 44%;
+  background: var(--sushi-white);
+  border-radius: 50%;
+}
+.map-label {
+  position: absolute;
+  bottom: 20px; left: 20px;
+  background: rgba(10,10,10,0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(248,246,242,0.1);
+  padding: 12px 18px;
+  border-radius: 4px;
+  z-index: 2;
+}
+.map-label .l1 { font-family: var(--font-display); font-size: 16px; font-weight: 600; }
+.map-label .l2 { font-size: 12px; color: rgba(248,246,242,0.6); margin-top: 2px; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer {
+  background: var(--sushi-black);
+  border-top: 1px solid rgba(248,246,242,0.06);
+  padding: clamp(60px, 8vw, 100px) var(--pad-x) 40px;
+  text-align: center;
+}
+.footer-badge {
+  width: clamp(120px, 16vw, 180px);
+  margin: 0 auto 32px;
+}
+.footer-badge svg { width: 100%; height: auto; }
+.footer-tagline {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(20px, 2.4vw, 28px);
+  font-weight: 400;
+  color: var(--sushi-white);
+  margin-bottom: 8px;
+  font-variation-settings: "SOFT" 60, "WONK" 1;
+}
+.footer-credit-group {
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--sushi-red);
+  margin-bottom: 36px;
+}
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 32px;
+  margin-bottom: 28px;
+}
+.footer-nav a {
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(248,246,242,0.7);
+  transition: color 0.2s;
+}
+.footer-nav a:hover { color: var(--sushi-red); }
+
+.footer-bottom {
+  padding-top: 28px;
+  border-top: 1px solid rgba(248,246,242,0.06);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  font-size: 11px;
+  color: rgba(248,246,242,0.4);
+  letter-spacing: 0.05em;
+}
+.footer-bottom .social-row a {
+  width: 38px; height: 38px;
+}
+.footer-bottom .social-row a svg { width: 16px; height: 16px; }
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal.delay-1 { transition-delay: 0.08s; }
+.reveal.delay-2 { transition-delay: 0.16s; }
+.reveal.delay-3 { transition-delay: 0.24s; }
+.reveal.delay-4 { transition-delay: 0.32s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+  .hero-stamp { animation: none; }
+}
+
+/* ============================================================
+   MODALS — Order + Full Menu
+   ============================================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(10, 10, 10, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.modal-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+.modal {
+  background: var(--sushi-charcoal);
+  border: 1px solid rgba(248,246,242,0.1);
+  border-radius: 6px;
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  transform: translateY(20px) scale(0.98);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: var(--shadow-warm);
+}
+.modal-overlay.open .modal { transform: translateY(0) scale(1); }
+.modal.wide { max-width: 880px; }
+
+/* Custom scrollbar inside modal */
+.modal::-webkit-scrollbar { width: 8px; }
+.modal::-webkit-scrollbar-track { background: transparent; }
+.modal::-webkit-scrollbar-thumb { background: rgba(248,246,242,0.15); border-radius: 4px; }
+
+.modal-close {
+  position: absolute;
+  top: 18px; right: 18px;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: rgba(248,246,242,0.08);
+  display: grid;
+  place-items: center;
+  z-index: 5;
+  transition: background 0.2s, transform 0.2s;
+}
+.modal-close:hover {
+  background: var(--sushi-red);
+  transform: rotate(90deg);
+}
+.modal-close svg { width: 16px; height: 16px; color: var(--sushi-white); }
+
+.modal-head {
+  padding: 40px 36px 24px;
+  border-bottom: 1px solid rgba(248,246,242,0.06);
+}
+.modal-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--sushi-red);
+  margin-bottom: 10px;
+}
+.modal-title {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--sushi-white);
+  font-variation-settings: "SOFT" 30;
+}
+.modal-title em {
+  font-style: italic;
+  color: var(--sushi-red);
+  font-variation-settings: "SOFT" 80, "WONK" 1;
+}
+.modal-body { padding: 28px 36px 36px; }
+
+/* Order modal — option cards */
+.order-options {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.order-option {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 22px;
+  background: var(--sushi-black);
+  border: 1px solid rgba(248,246,242,0.08);
+  border-radius: 4px;
+  text-decoration: none;
+  color: var(--sushi-white);
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+.order-option::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: var(--sushi-red);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.3s ease;
+}
+.order-option:hover {
+  border-color: rgba(200,30,44,0.4);
+  transform: translateX(4px);
+}
+.order-option:hover::before { transform: scaleY(1); }
+.order-option .opt-icon {
+  flex-shrink: 0;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: rgba(200,30,44,0.12);
+  border: 1px solid rgba(200,30,44,0.3);
+  display: grid;
+  place-items: center;
+  color: var(--sushi-red);
+}
+.order-option .opt-icon svg { width: 20px; height: 20px; }
+.order-option .opt-text { flex-grow: 1; }
+.order-option .opt-label {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 2px;
+  color: var(--sushi-white);
+}
+.order-option .opt-sub {
+  font-size: 13px;
+  color: rgba(248,246,242,0.6);
+  line-height: 1.4;
+}
+.order-option .opt-arrow {
+  flex-shrink: 0;
+  color: rgba(248,246,242,0.4);
+  transition: color 0.2s, transform 0.2s;
+}
+.order-option:hover .opt-arrow {
+  color: var(--sushi-red);
+  transform: translateX(2px);
+}
+.order-option .opt-arrow svg { width: 18px; height: 18px; }
+
+.order-note {
+  margin-top: 20px;
+  padding: 16px;
+  background: rgba(200,30,44,0.06);
+  border-left: 2px solid var(--sushi-red);
+  font-size: 13px;
+  color: rgba(248,246,242,0.75);
+  line-height: 1.5;
+  border-radius: 2px;
+}
+
+/* Full menu modal — category sections */
+.fullmenu-cat {
+  margin-bottom: 32px;
+}
+.fullmenu-cat:last-child { margin-bottom: 0; }
+.fullmenu-cat-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(248,246,242,0.08);
+}
+.fullmenu-cat-head .cat-name {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--sushi-white);
+}
+.fullmenu-cat-head .cat-rule {
+  flex-grow: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--sushi-red), transparent);
+  opacity: 0.4;
+}
+.fullmenu-list { list-style: none; padding: 0; margin: 0; }
+.fullmenu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 18px;
+  padding: 10px 0;
+  border-bottom: 1px dashed rgba(248,246,242,0.06);
+}
+.fullmenu-item:last-child { border-bottom: none; }
+.fullmenu-item .fm-name {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--sushi-white);
+  margin-bottom: 3px;
+}
+.fullmenu-item .fm-tag {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sushi-red);
+  border: 1px solid rgba(200,30,44,0.4);
+  padding: 2px 6px;
+  border-radius: 2px;
+  vertical-align: middle;
+}
+.fullmenu-item .fm-desc {
+  font-size: 12.5px;
+  color: rgba(248,246,242,0.55);
+  line-height: 1.4;
+}
+.fullmenu-item .fm-price {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--sushi-red);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.fullmenu-foot {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(248,246,242,0.1);
+  text-align: center;
+}
+.fullmenu-foot .btn { display: inline-flex; }
+
+/* Body scroll lock when modal open */
+body.modal-open { overflow: hidden; }
+
+/* Map iframe tweak for dark theme blend */
+.contact-map iframe {
+  width: 100%; height: 100%;
+  border: 0;
+  filter: invert(0.91) hue-rotate(180deg) brightness(1.05) contrast(0.92) saturate(0.85);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 880px) {
+  .nav-links { display: none; }
+  .nav-actions .lang-toggle { display: none; }
+  .nav-actions .btn-order { display: none; }
+  .nav-burger { display: flex; }
+
+  .about-grid { grid-template-columns: 1fr; }
+  .about-photo { aspect-ratio: 16/11; order: -1; }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 160px;
+  }
+  .gallery-item.g1 { grid-column: span 2; grid-row: span 1; }
+  .gallery-item.g2 { grid-column: span 2; }
+  .gallery-item.g3 { grid-column: span 1; }
+  .gallery-item.g4 { grid-column: span 1; }
+  .gallery-item.g5 { grid-column: span 2; }
+
+  .contact-grid { grid-template-columns: 1fr; }
+  .contact-map { min-height: 300px; }
+}
+
+@media (max-width: 520px) {
+  .hero-ctas .btn { width: 100%; justify-content: center; }
+  .menu-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr; grid-auto-rows: 200px; }
+  .gallery-item.g1, .gallery-item.g2, .gallery-item.g5 { grid-column: span 1; }
+}
+
+.btn:focus-visible,
+.btn-order:focus-visible,
+.nav-links a:focus-visible,
+.mobile-menu a:focus-visible,
+.menu-tab:focus-visible,
+.lang-toggle button:focus-visible,
+.order-option:focus-visible,
+.social-row a:focus-visible,
+.modal-close:focus-visible {
+  outline: 2px solid var(--sushi-red);
+  outline-offset: 4px;
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER / NAV
+     ============================================================ -->
+<header class="site-header" id="header">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo" aria-label="Sushi Station — home">
+      <!-- Small logo badge SVG -->
+      <span class="badge" data-logo-svg></span>
+      <span class="wordmark">
+        Sushi
+        <small>Station · Sarajevo</small>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#home" data-i18n="nav_home">Početna</a>
+      <a href="#menu" data-i18n="nav_menu">Meni</a>
+      <a href="#about" data-i18n="nav_about">O nama</a>
+      <a href="#contact" data-i18n="nav_contact">Kontakt</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button data-lang-btn="bs" class="active">BS</button>
+        <button data-lang-btn="en">EN</button>
+      </div>
+      <a href="#order" class="btn-order">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        <span data-i18n="nav_order">Naruči</span>
+      </a>
+      <button class="nav-burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" data-i18n="nav_home">Početna</a>
+  <a href="#menu" data-i18n="nav_menu">Meni</a>
+  <a href="#about" data-i18n="nav_about">O nama</a>
+  <a href="#contact" data-i18n="nav_contact">Kontakt</a>
+  <a href="#order" class="btn-order" style="background:var(--sushi-red);justify-content:center;">
+    <span data-i18n="nav_order">Naruči</span>
+  </a>
+</div>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero" id="home">
+  <div class="hero-media">
+    <!-- Real photography swap target: dark wood tray, sushi platter, brick wall backdrop -->
+    <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=2000&q=80"
+         alt="Sushi platter on dark wood tray — Sushi Station Sarajevo"
+         onerror="this.style.display='none'">
+  </div>
+
+  <!-- Spinning est. 2018 stamp badge -->
+  <div class="hero-stamp" data-stamp-svg data-stamp-version="hero"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow" data-i18n="hero_eyebrow">Koševo 17 · Sarajevo · od 2018.</div>
+    <h1 class="hero-title">
+      <span data-i18n-html="hero_title">Svježe. <em>Sarajevo.</em> Svaki dan.</span>
+    </h1>
+    <p class="hero-sub" data-i18n="hero_sub">
+      Sushi, poke bowl i azijska jela pripremljena svježe na Koševu 17. Za sto u restoranu, preuzimanje ili dostavu preko Korpe.
+    </p>
+    <div class="hero-ctas">
+      <a href="#menu" class="btn btn-primary">
+        <span data-i18n="hero_cta1">Pogledaj meni</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="#order" class="btn btn-ghost">
+        <span data-i18n="hero_cta2">Naruči online</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-scroll" data-i18n="hero_scroll">Scroll</div>
+</section>
+
+<!-- ============================================================
+     TRUST STRIP
+     ============================================================ -->
+<div class="trust">
+  <div class="trust-inner">
+    <div class="trust-badge reveal">
+      <span class="icon">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.39 7.36H22l-6.18 4.49L18.18 21 12 16.51 5.82 21l2.36-7.15L2 9.36h7.61z"/></svg>
+      </span>
+      <div>
+        <div class="label" data-i18n="trust_rating_label">Ocjena</div>
+        <div class="value"><strong>4.82</strong>/5 · <span data-i18n="trust_rating_sub">Korpa.ba ocjena</span></div>
+      </div>
+    </div>
+    <div class="trust-badge reveal delay-1">
+      <span class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      </span>
+      <div>
+        <div class="label" data-i18n="trust_delivery_label">Dostava</div>
+        <div class="value" data-i18n="trust_delivery_value">30–40 min · Korpa.ba</div>
+      </div>
+    </div>
+    <div class="trust-badge reveal delay-2">
+      <span class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </span>
+      <div>
+        <div class="label" data-i18n="trust_loc_label">Lokacija</div>
+        <div class="value">Koševo 17, Sarajevo</div>
+      </div>
+    </div>
+    <div class="trust-badge reveal delay-3">
+      <span class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      </span>
+      <div>
+        <div class="label" data-i18n="trust_hours_label">Radno vrijeme</div>
+        <div class="value" data-i18n="trust_hours_value">Svaki dan · 10–22h</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     MENU PREVIEW
+     ============================================================ -->
+<section class="block menu-section" id="menu">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow" data-i18n="menu_eyebrow">Jelovnik</div>
+      <h2 class="section-title" data-i18n-html="menu_title">Sushi, poke i <em>signature</em> rolnice.</h2>
+      <p class="section-intro" data-i18n="menu_intro">
+        Kratki izbor najtraženijih jela iz ponude. Otvorite kategoriju, izaberite favorita i nastavite narudžbu direktno na Korpa.ba.
+      </p>
+    </div>
+
+    <!-- Tab switcher — buttons get rendered by JS -->
+    <div class="menu-tabs reveal" id="menuTabs" role="tablist"></div>
+
+    <!-- Menu cards — rendered by JS -->
+    <div class="menu-grid" id="menuGrid"></div>
+
+    <div class="menu-foot reveal">
+      <a href="#full-menu" class="btn btn-primary" data-modal="fullmenu">
+        <span data-i18n="menu_full">Pogledaj cijeli meni</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT / STORY
+     ============================================================ -->
+<section class="block about-section" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-photo reveal">
+        <img src="https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?auto=format&fit=crop&w=900&q=80"
+             alt="Sushi chef priprema rolnice — Sushi Station Sarajevo"
+             onerror="this.style.display='none'">
+        <div class="photo-stamp" data-stamp-svg data-stamp-version="small"></div>
+      </div>
+      <div class="about-text reveal delay-1">
+        <div class="section-eyebrow" data-i18n="about_eyebrow">Naša priča</div>
+        <h2 class="section-title" data-i18n-html="about_title">Porodica <em>Station</em> Group.</h2>
+        <p data-i18n="about_p1">
+          Sushi Station je mali sarajevski restoran na Koševu 17, dio Coffee Station Group priče. Koncept je jednostavan: sushi i azijska jela koja dobro funkcionišu i za ručak, i za večeru, i za dostavu.
+        </p>
+        <p data-i18n="about_p2">
+          Fokus je na svježim sastojcima, urednoj pripremi i kombinacijama koje gosti lako pamte — od edamamea i gyoze do premium uramakija, poke bowlova i velikih Station plata za društvo.
+        </p>
+        <blockquote class="about-quote" data-i18n="about_quote">
+          "Dobar sushi ne mora komplikovati stvar — mora biti svjež, čist i precizno složen."
+        </blockquote>
+        <a href="#menu" class="btn btn-ghost" style="align-self:flex-start;">
+          <span data-i18n="about_cta">Upoznaj naš meni</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     GALLERY
+     ============================================================ -->
+<section class="block gallery-section" id="gallery">
+  <div class="section-inner">
+    <div class="reveal" style="margin-bottom:48px;">
+      <div class="section-eyebrow" data-i18n="gallery_eyebrow">Ugao</div>
+      <h2 class="section-title" data-i18n-html="gallery_title">Svaki detalj prije <em>prvog zalogaja.</em></h2>
+    </div>
+    <div class="gallery-grid reveal delay-1">
+      <div class="gallery-item g1">
+        <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=900&q=80"
+             alt="Rollnice na drvenom pladnju" onerror="this.style.display='none'">
+        <div class="caption" data-i18n="gallery_cap1">Pladanj · Signature</div>
+      </div>
+      <div class="gallery-item g2">
+        <img src="https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=900&q=80"
+             alt="Nigiri losos" onerror="this.style.display='none'">
+        <div class="caption" data-i18n="gallery_cap2">Nigiri · losos</div>
+      </div>
+      <div class="gallery-item g3">
+        <img src="https://images.unsplash.com/photo-1564489563601-c53cfc451e93?auto=format&fit=crop&w=600&q=80"
+             alt="Sake boca na tamnom drvu" onerror="this.style.display='none'">
+        <div class="caption" data-i18n="gallery_cap3">Sake</div>
+      </div>
+      <div class="gallery-item g4">
+        <img src="https://images.unsplash.com/photo-1583623025817-d180a2221d0a?auto=format&fit=crop&w=600&q=80"
+             alt="Poke bowl sa lososom i tobikom" onerror="this.style.display='none'">
+        <div class="caption" data-i18n="gallery_cap4">Poke · Tokyo</div>
+      </div>
+      <div class="gallery-item g5">
+        <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=1400&q=80"
+             alt="Enterijer sa ciglom i toplim svjetlom" onerror="this.style.display='none'">
+        <div class="caption" data-i18n="gallery_cap5">Enterijer · Koševo 17</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     LOCATION / CONTACT
+     ============================================================ -->
+<section class="block contact-section" id="contact">
+  <div class="section-inner">
+    <div class="reveal" style="margin-bottom:56px;">
+      <div class="section-eyebrow" data-i18n="contact_eyebrow">Nađi nas</div>
+      <h2 class="section-title" data-i18n-html="contact_title">Koševo 17. <em>Naruči</em> ili navrati.</h2>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="contact-row">
+          <span class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <div>
+            <div class="label" data-i18n="contact_addr_label">Adresa</div>
+            <div class="value"><a href="https://www.google.com/maps/dir/?api=1&destination=Ko%C5%A1evo+17+Sarajevo+Bosnia" target="_blank" rel="noopener">Koševo 17<br>Sarajevo, BiH</a></div>
+            <div class="sub" data-i18n="contact_addr_sub">U blizini centra Sarajeva</div>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <span class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </span>
+          <div>
+            <div class="label" data-i18n="contact_phone_label">Telefon</div>
+            <div class="value"><a href="tel:+387603388438">+387 60 33 88 438</a></div>
+            <div class="sub" data-i18n="contact_phone_sub">Rezervacije i narudžbe</div>
+          </div>
+        </div>
+
+        <div class="contact-row" style="flex-direction:column;align-items:stretch;">
+          <div style="display:flex;gap:16px;align-items:flex-start;">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </span>
+            <div>
+              <div class="label" data-i18n="contact_hours_label">Radno vrijeme</div>
+              <div class="value" data-i18n="contact_hours_value">Svaki dan · 10:00–22:00</div>
+            </div>
+          </div>
+          <div class="hours-table" id="hoursTable">
+            <!-- Filled by JS to support BS/EN -->
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <span class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a3 3 0 100-6 3 3 0 000 6zM6 15a3 3 0 100-6 3 3 0 000 6zM18 22a3 3 0 100-6 3 3 0 000 6z"/><path d="M18 8v2a4 4 0 01-4 4H6"/></svg>
+          </span>
+          <div>
+            <div class="label" data-i18n="contact_social_label">Pratite nas</div>
+            <div class="social-row">
+              <a href="https://www.facebook.com/SushiStationSarajevo/" target="_blank" rel="noopener" aria-label="Facebook — Sushi Station Sarajevo">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0022 12z"/></svg>
+              </a>
+              <a href="https://www.instagram.com/sushistation.sarajevo/" target="_blank" rel="noopener" aria-label="Instagram — @sushistation.sarajevo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+              </a>
+            </div>
+            <div class="sub" style="margin-top:8px;">@sushistation.sarajevo</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real Google Maps embed — Koševo 17, Sarajevo -->
+      <div class="contact-map reveal delay-1">
+        <iframe
+          src="https://maps.google.com/maps?q=Ko%C5%A1evo%2017%2C%20Sarajevo&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          width="100%" height="100%"
+          style="border:0;"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Sushi Station lokacija — Koševo 17, Sarajevo">
+        </iframe>
+        <div class="map-label">
+          <div class="l1">Sushi Station</div>
+          <div class="l2">Koševo 17 · Sarajevo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="site-footer">
+  <div class="footer-badge" data-stamp-svg data-stamp-version="footer"></div>
+  <div class="footer-tagline" data-i18n="footer_tagline">Svježe. Sarajevo. Svaki dan.</div>
+  <div class="footer-credit-group" data-i18n="footer_group">Dio Coffee Station Group · est. 2018</div>
+
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="#home" data-i18n="nav_home">Početna</a>
+    <a href="#menu" data-i18n="nav_menu">Meni</a>
+    <a href="#about" data-i18n="nav_about">O nama</a>
+    <a href="#contact" data-i18n="nav_contact">Kontakt</a>
+    <a href="#order" data-i18n="nav_order">Naruči</a>
+  </nav>
+
+  <div class="footer-bottom">
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button data-lang-btn="bs" class="active">BS</button>
+      <button data-lang-btn="en">EN</button>
+    </div>
+    <div class="social-row">
+      <a href="https://www.facebook.com/SushiStationSarajevo/" target="_blank" rel="noopener" aria-label="Facebook — Sushi Station Sarajevo">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0022 12z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/sushistation.sarajevo/" target="_blank" rel="noopener" aria-label="Instagram — @sushistation.sarajevo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+      </a>
+    </div>
+    <div data-i18n="footer_copy">© 2026 Sushi Station · Sva prava pridržana</div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     ORDER MODAL
+     ============================================================ -->
+<div class="modal-overlay" id="modal-order" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+  <div class="modal">
+    <button class="modal-close" data-modal-close aria-label="Zatvori / Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="modal-head">
+      <div class="modal-eyebrow" data-i18n="order_eyebrow">Narudžba</div>
+      <h3 class="modal-title" id="orderModalTitle" data-i18n-html="order_title">Kako želite <em>naručiti?</em></h3>
+    </div>
+    <div class="modal-body">
+      <div class="order-options">
+        <!-- Korpa.ba — direct delivery partner link. -->
+        <a href="https://www.korpa.ba/partner/sushi-station" target="_blank" rel="noopener" class="order-option">
+          <span class="opt-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          </span>
+          <span class="opt-text">
+            <div class="opt-label">Korpa.ba</div>
+            <div class="opt-sub" data-i18n="order_korpa_sub">Dostava 30–40 min · narudžba preko Korpa.ba</div>
+          </span>
+          <span class="opt-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <!-- Click-to-call -->
+        <a href="tel:+387603388438" class="order-option">
+          <span class="opt-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </span>
+          <span class="opt-text">
+            <div class="opt-label">+387 60 33 88 438</div>
+            <div class="opt-sub" data-i18n="order_call_sub">Naruči telefonom · 10:00–22:00 svaki dan</div>
+          </span>
+          <span class="opt-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <!-- Pickup / directions -->
+        <a href="https://www.google.com/maps/dir/?api=1&destination=Ko%C5%A1evo+17+Sarajevo+Bosnia" target="_blank" rel="noopener" class="order-option">
+          <span class="opt-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <span class="opt-text">
+            <div class="opt-label" data-i18n="order_pickup_label">Preuzmi u restoranu</div>
+            <div class="opt-sub">Koševo 17, Sarajevo · <span data-i18n="order_pickup_sub">u blizini centra Sarajeva</span></div>
+          </span>
+          <span class="opt-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+      </div>
+
+      <div class="order-note" data-i18n="order_note">
+        Za dostavu otvorite Korpa.ba. Za preuzimanje, veće narudžbe ili rezervaciju stola nazovite restoran direktno.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     FULL MENU MODAL
+     ============================================================ -->
+<div class="modal-overlay" id="modal-fullmenu" role="dialog" aria-modal="true" aria-labelledby="fullMenuModalTitle">
+  <div class="modal wide">
+    <button class="modal-close" data-modal-close aria-label="Zatvori / Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="modal-head">
+      <div class="modal-eyebrow" data-i18n="fullmenu_eyebrow">Cijeli meni</div>
+      <h3 class="modal-title" id="fullMenuModalTitle" data-i18n-html="fullmenu_title">Meni bez <em>lutanja.</em></h3>
+    </div>
+    <div class="modal-body" id="fullMenuBody">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCRIPT — i18n, menu render, scroll reveal, mobile menu, modals
+     ============================================================ -->
+<script>
+/* ---------- i18n STRINGS ---------- */
+const I18N = {
+  nav_home:        { bs: "Početna",        en: "Home" },
+  nav_menu:        { bs: "Meni",           en: "Menu" },
+  nav_about:       { bs: "O nama",         en: "About" },
+  nav_contact:     { bs: "Kontakt",        en: "Contact" },
+  nav_order:       { bs: "Naruči",         en: "Order" },
+
+  hero_eyebrow:    { bs: "Koševo 17 · Sarajevo · od 2018.", en: "Koševo 17 · Sarajevo · since 2018" },
+  hero_title:      { bs: "Svježe. <em>Sarajevo.</em> Svaki dan.", en: "Fresh. <em>Sarajevo.</em> Every day." },
+  hero_sub:        { bs: "Sushi, poke bowl i azijska jela pripremljena svježe na Koševu 17. Za sto u restoranu, preuzimanje ili dostavu preko Korpe.",
+                     en: "Sushi, poke bowls and Asian dishes prepared fresh at Koševo 17. Eat in, pick up, or order delivery through Korpa." },
+  hero_cta1:       { bs: "Pogledaj meni",  en: "View menu" },
+  hero_cta2:       { bs: "Naruči online",  en: "Order online" },
+  hero_scroll:     { bs: "Scroll",         en: "Scroll" },
+
+  trust_rating_label:  { bs: "Ocjena",          en: "Rating" },
+  trust_rating_sub:    { bs: "Korpa.ba ocjena", en: "Korpa.ba rating" },
+  trust_delivery_label:{ bs: "Dostava",         en: "Delivery" },
+  trust_delivery_value:{ bs: "30–40 min · Korpa.ba", en: "30–40 min · Korpa.ba" },
+  trust_loc_label:     { bs: "Lokacija",        en: "Location" },
+  trust_hours_label:   { bs: "Radno vrijeme",   en: "Opening hours" },
+  trust_hours_value:   { bs: "Svaki dan · 10–22h", en: "Daily · 10am–10pm" },
+
+  menu_eyebrow:    { bs: "Jelovnik",       en: "Menu" },
+  menu_title:      { bs: "Sushi, poke i <em>signature</em> rolnice.", en: "Sushi, poke and <em>signature</em> rolls." },
+  menu_intro:      { bs: "Kratki izbor najtraženijih jela iz ponude. Otvorite kategoriju, izaberite favorita i nastavite narudžbu direktno na Korpa.ba.",
+                     en: "A short selection of the most ordered dishes. Open a category, pick a favorite, then continue directly on Korpa.ba." },
+  menu_full:       { bs: "Pogledaj cijeli meni", en: "View the full menu" },
+
+  about_eyebrow:   { bs: "Naša priča",     en: "Our story" },
+  about_title:     { bs: "Porodica <em>Station</em> Group.", en: "The <em>Station</em> Group family." },
+  about_p1:        { bs: "Sushi Station je mali sarajevski restoran na Koševu 17, dio Coffee Station Group priče. Koncept je jednostavan: sushi i azijska jela koja dobro funkcionišu i za ručak, i za večeru, i za dostavu.",
+                     en: "Sushi Station is a small Sarajevo restaurant at Koševo 17, part of the Coffee Station Group story. The concept is simple: sushi and Asian dishes that work for lunch, dinner and delivery." },
+  about_p2:        { bs: "Fokus je na svježim sastojcima, urednoj pripremi i kombinacijama koje gosti lako pamte — od edamamea i gyoze do premium uramakija, poke bowlova i velikih Station plata za društvo.",
+                     en: "The focus is fresh ingredients, clean preparation and combinations guests remember easily — from edamame and gyoza to premium uramaki, poke bowls and large Station plates for the table." },
+  about_quote:     { bs: "“Dobar sushi ne mora komplikovati stvar — mora biti svjež, čist i precizno složen.”",
+                     en: "“Good sushi does not need to overcomplicate things — it needs to be fresh, clean and precisely made.”" },
+  about_cta:       { bs: "Upoznaj naš meni", en: "Get to know our menu" },
+
+  gallery_eyebrow: { bs: "Ugao",           en: "Inside" },
+  gallery_title:   { bs: "Svaki detalj prije <em>prvog zalogaja.</em>", en: "Every detail before the <em>first bite.</em>" },
+  gallery_cap1:    { bs: "Pladanj · Signature", en: "Tray · Signature" },
+  gallery_cap2:    { bs: "Nigiri · losos", en: "Nigiri · salmon" },
+  gallery_cap3:    { bs: "Sake",           en: "Sake" },
+  gallery_cap4:    { bs: "Poke · Tokyo",   en: "Poke · Tokyo" },
+  gallery_cap5:    { bs: "Enterijer · Koševo 17", en: "Interior · Koševo 17" },
+
+  contact_eyebrow: { bs: "Nađi nas",       en: "Find us" },
+  contact_title:   { bs: "Koševo 17. <em>Naruči</em> ili navrati.", en: "Koševo 17. <em>Order</em> or stop by." },
+  contact_addr_label:   { bs: "Adresa",     en: "Address" },
+  contact_addr_sub:     { bs: "U blizini centra Sarajeva", en: "Close to central Sarajevo" },
+  contact_phone_label:  { bs: "Telefon",    en: "Phone" },
+  contact_phone_sub:    { bs: "Rezervacije i narudžbe", en: "Reservations and orders" },
+  contact_hours_label:  { bs: "Radno vrijeme", en: "Opening hours" },
+  contact_hours_value:  { bs: "Svaki dan · 10:00–22:00", en: "Daily · 10:00–22:00" },
+  contact_social_label: { bs: "Pratite nas", en: "Follow us" },
+
+  footer_tagline:  { bs: "Svježe. Sarajevo. Svaki dan.", en: "Fresh. Sarajevo. Every day." },
+  footer_group:    { bs: "Dio Coffee Station Group · est. 2018", en: "Part of Coffee Station Group · est. 2018" },
+  footer_copy:     { bs: "© 2026 Sushi Station · Sva prava pridržana", en: "© 2026 Sushi Station · All rights reserved" },
+
+  /* Hours table rows */
+  hours_weekday:   { bs: "Pon – Pet",      en: "Mon – Fri" },
+  hours_weekend:   { bs: "Sub – Ned",      en: "Sat – Sun" },
+  hours_today:     { bs: "Danas",          en: "Today" },
+
+  /* Order modal */
+  order_eyebrow:       { bs: "Narudžba",         en: "Order" },
+  order_title:         { bs: "Kako želite <em>naručiti?</em>", en: "How would you like to <em>order?</em>" },
+  order_korpa_sub:     { bs: "Dostava 30–40 min · narudžba preko Korpa.ba", en: "30–40 min delivery · order through Korpa.ba" },
+  order_call_sub:      { bs: "Naruči telefonom · 10:00–22:00 svaki dan", en: "Order by phone · 10:00–22:00 daily" },
+  order_pickup_label:  { bs: "Preuzmi u restoranu", en: "Pick up at the restaurant" },
+  order_pickup_sub:    { bs: "u blizini centra Sarajeva", en: "close to central Sarajevo" },
+  order_note:          { bs: "Za dostavu otvorite Korpa.ba. Za preuzimanje, veće narudžbe ili rezervaciju stola nazovite restoran direktno.",
+                         en: "For delivery, open Korpa.ba. For pickup, larger orders or table reservations, call the restaurant directly." },
+
+  /* Full menu modal */
+  fullmenu_eyebrow:    { bs: "Cijeli meni",     en: "Full menu" },
+  fullmenu_title:      { bs: "Meni bez <em>lutanja.</em>", en: "The menu, without the <em>scrolling around.</em>" },
+  fullmenu_order_cta:  { bs: "Naruči online",   en: "Order online" },
+};
+
+/* ---------- MENU DATA (real Sushi Station items, prices in KM) ---------- */
+const MENU = [
+  {
+    key: "starters",
+    label: { bs: "Starteri", en: "Starters" },
+    items: [
+      { name: { bs: "Edamame", en: "Edamame" },
+        desc: { bs: "Mahune mlade soje, krupna morska so", en: "Young soybean pods, coarse sea salt" },
+        price: 9 },
+      { name: { bs: "Edamame ljute", en: "Spicy Edamame" },
+        desc: { bs: "Japanski chilli, susam ulje, sriracha", en: "Japanese chili, sesame oil, sriracha" },
+        price: 10, tag: { bs: "Ljuto", en: "Spicy" } },
+      { name: { bs: "Pop Corn Shrimp", en: "Popcorn Shrimp" },
+        desc: { bs: "Komadići gambora u tempuri, ljuta majoneza", en: "Tempura shrimp bites, spicy mayo" },
+        price: 17 },
+      { name: { bs: "Gyoza", en: "Gyoza" },
+        desc: { bs: "Šest komada japanskih dumplinga sa piletinom, sos od soje", en: "Six Japanese chicken dumplings, soy dip" },
+        price: 15 },
+    ]
+  },
+  {
+    key: "poke",
+    label: { bs: "Poke Bowl", en: "Poke Bowl" },
+    items: [
+      { name: { bs: "Tokyo", en: "Tokyo" },
+        desc: { bs: "Losos, edamame, krabasalata, tobiko, ponzu sos", en: "Salmon, edamame, crab salad, tobiko, ponzu" },
+        price: 21 },
+      { name: { bs: "Osaka", en: "Osaka" },
+        desc: { bs: "Losos i tuna u tempuri, katsu sos", en: "Tempura salmon & tuna, katsu sauce" },
+        price: 21.5 },
+      { name: { bs: "Hokkaido", en: "Hokkaido" },
+        desc: { bs: "Tuna, avokado, mango, sriracha aioli, riža", en: "Tuna, avocado, mango, sriracha aioli, rice" },
+        price: 22 },
+    ]
+  },
+  {
+    key: "uramaki",
+    label: { bs: "Premium Uramaki", en: "Premium Uramaki" },
+    items: [
+      { name: { bs: "Zen Master", en: "Zen Master" },
+        desc: { bs: "Gambor u tempuri, krem sir, teriyaki", en: "Tempura shrimp, cream cheese, teriyaki" },
+        price: 21 },
+      { name: { bs: "Samurai Spirit", en: "Samurai Spirit" },
+        desc: { bs: "Pohovani losos, kraba pasta, samurai sos", en: "Crispy salmon, crab paste, samurai sauce" },
+        price: 21, tag: { bs: "Ljuto", en: "Spicy" } },
+      { name: { bs: "Black Dragon", en: "Black Dragon" },
+        desc: { bs: "Jegulja, avokado, crnilo sipe, unagi sos", en: "Eel, avocado, squid ink, unagi sauce" },
+        price: 23 },
+    ]
+  },
+  {
+    key: "signature",
+    label: { bs: "Signature Roll", en: "Signature Roll" },
+    items: [
+      { name: { bs: "Kyoto Signature Roll", en: "Kyoto Signature Roll" },
+        desc: { bs: "Philadelphia sir, losos, avokado, slatki soja sos", en: "Philadelphia cheese, salmon, avocado, sweet soy" },
+        price: 24, tag: { bs: "Preporuka", en: "Signature" } },
+      { name: { bs: "Shinobi", en: "Shinobi" },
+        desc: { bs: "Losos u tempuri, crnilo sipe, tobiko, Philadelphia", en: "Tempura salmon, squid ink, tobiko, Philadelphia" },
+        price: 24, tag: { bs: "Preporuka", en: "Signature" } },
+      { name: { bs: "Sarajevo Roll", en: "Sarajevo Roll" },
+        desc: { bs: "Losos, krem sir, kiseljak, domaća ljuta majoneza", en: "Salmon, cream cheese, pickled onion, house spicy mayo" },
+        price: 23, tag: { bs: "Novo", en: "New" } },
+    ]
+  },
+  {
+    key: "plates",
+    label: { bs: "Sushi Station Plates", en: "Sushi Station Plates" },
+    items: [
+      { name: { bs: "Station #1", en: "Station #1" },
+        desc: { bs: "20 kom: uramaki losos krem, Geisha roll, nigiri losos", en: "20pc: salmon cream uramaki, Geisha roll, salmon nigiri" },
+        price: 44 },
+      { name: { bs: "Station Supreme", en: "Station Supreme" },
+        desc: { bs: "56 kom — veliki combo za 3–4 osobe", en: "56pc — large combo for 3–4 people" },
+        price: 111.5, tag: { bs: "Za društvance", en: "For the table" } },
+      { name: { bs: "Station Vegetarian", en: "Station Vegetarian" },
+        desc: { bs: "18 kom: avokado, krastavac, edamame, mango roll", en: "18pc: avocado, cucumber, edamame, mango roll" },
+        price: 36 },
+    ]
+  },
+  {
+    key: "dessert",
+    label: { bs: "Desert", en: "Dessert" },
+    items: [
+      { name: { bs: "Cherry Blossom Rolnica", en: "Cherry Blossom Roll" },
+        desc: { bs: "Rižin papir, višnje, cheesecake namaz, cimet", en: "Rice paper, cherry, cheesecake spread, cinnamon" },
+        price: 12.5 },
+      { name: { bs: "Matcha Tiramisu", en: "Matcha Tiramisu" },
+        desc: { bs: "Japanski zeleni čaj, mascarpone, kaka prah", en: "Japanese green tea, mascarpone, cocoa" },
+        price: 11 },
+      { name: { bs: "Mochi (2 kom)", en: "Mochi (2pc)" },
+        desc: { bs: "Sladoled od jagode i kokosa, rižino tijesto", en: "Strawberry and coconut ice cream, rice dough" },
+        price: 10 },
+    ]
+  }
+];
+
+/* ---------- LOGO BADGE SVG (inline — used at small / hero / footer sizes) ---------- */
+function buildLogoSVG(opts) {
+  opts = opts || {};
+  const stroke = opts.stroke || "#F8F6F2";   // default light variant (on dark bg)
+  const scriptColor = opts.scriptColor || "#F8F6F2";
+  const redColor = opts.redColor || "#C81E2C";
+  const size = opts.size || 200;
+  return `
+  <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" role="img" aria-label="Sushi Station — est. 2018 — The Coffee Station Group">
+    <defs>
+      <!-- Top arc: text appears upright along the top -->
+      <path id="topArc" d="M 24,100 A 76,76 0 0 1 176,100" fill="none"/>
+      <!-- Bottom arc: text upright along the bottom (path goes right→left along bottom) -->
+      <path id="botArc" d="M 176,100 A 76,76 0 0 1 24,100" fill="none"/>
+    </defs>
+
+    <!-- Concentric rings -->
+    <circle cx="100" cy="100" r="95" fill="none" stroke="${stroke}" stroke-width="2"/>
+    <circle cx="100" cy="100" r="88" fill="none" stroke="${stroke}" stroke-width="0.6" opacity="0.5"/>
+    <circle cx="100" cy="100" r="62" fill="none" stroke="${stroke}" stroke-width="0.8" opacity="0.35"/>
+
+    <!-- Directional arrow ticks at N/E/S/W (echoing the ring/arrow motif) -->
+    <g fill="${stroke}">
+      <polygon points="100,5 96,14 104,14"/>            <!-- top -->
+      <polygon points="195,100 186,96 186,104"/>         <!-- right -->
+      <polygon points="100,195 96,186 104,186"/>         <!-- bottom -->
+      <polygon points="5,100 14,96 14,104"/>             <!-- left -->
+    </g>
+    <!-- Diagonal small ticks -->
+    <g fill="${stroke}" opacity="0.6">
+      <polygon points="167.18,32.82 158.4,37.83 162.17,41.6"/>
+      <polygon points="167.18,167.18 162.17,158.4 158.4,162.17"/>
+      <polygon points="32.82,167.18 37.83,158.4 41.6,162.17"/>
+      <polygon points="32.82,32.82 41.6,37.83 37.83,41.6"/>
+    </g>
+
+    <!-- Top arc text: "est. 2018" -->
+    <text font-family="Manrope, sans-serif" font-size="9" font-weight="700" letter-spacing="3.5" fill="${stroke}">
+      <textPath href="#topArc" startOffset="50%" text-anchor="middle">EST. 2018</textPath>
+    </text>
+    <!-- Bottom arc text: "THE COFFEE STATION GROUP" -->
+    <text font-family="Manrope, sans-serif" font-size="7.5" font-weight="700" letter-spacing="2.4" fill="${stroke}">
+      <textPath href="#botArc" startOffset="50%" text-anchor="middle">THE COFFEE STATION GROUP</textPath>
+    </text>
+
+    <!-- Center lockup -->
+    <!-- "THE" small serif at top -->
+    <text x="100" y="78" text-anchor="middle" font-family="Fraunces, serif" font-size="11" font-weight="600" letter-spacing="4" fill="${redColor}">THE</text>
+    <!-- "Sushi" script wordmark — Pacifico for hand-painted rounded feel -->
+    <text x="100" y="112" text-anchor="middle" font-family="Pacifico, cursive" font-size="34" fill="${scriptColor}">Sushi</text>
+    <!-- "STATION" below -->
+    <text x="100" y="138" text-anchor="middle" font-family="Manrope, sans-serif" font-size="11" font-weight="800" letter-spacing="5" fill="${stroke}">STATION</text>
+    <!-- Small red dot accents flanking STATION -->
+    <circle cx="68" cy="135" r="1.6" fill="${redColor}"/>
+    <circle cx="132" cy="135" r="1.6" fill="${redColor}"/>
+  </svg>`;
+}
+
+/* Small circular "4.8 ★" / "est. 2018" stamp badge — used on hero corner */
+function buildHeroStampSVG() {
+  return `
+  <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sushi Station badge — est. 2018">
+    <defs>
+      <path id="hTop" d="M 28,100 A 72,72 0 0 1 172,100" fill="none"/>
+      <path id="hBot" d="M 172,100 A 72,72 0 0 1 28,100" fill="none"/>
+    </defs>
+    <circle cx="100" cy="100" r="96" fill="#0A0A0A" stroke="#F8F6F2" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="86" fill="none" stroke="#F8F6F2" stroke-width="0.5" opacity="0.4"/>
+    <circle cx="100" cy="100" r="54" fill="none" stroke="#C81E2C" stroke-width="0.6" opacity="0.6"/>
+    <g fill="#F8F6F2">
+      <polygon points="100,4 96,12 104,12"/>
+      <polygon points="196,100 188,96 188,104"/>
+      <polygon points="100,196 96,188 104,188"/>
+      <polygon points="4,100 12,96 12,104"/>
+    </g>
+    <text font-family="Manrope, sans-serif" font-size="9" font-weight="700" letter-spacing="3" fill="#F8F6F2">
+      <textPath href="#hTop" startOffset="50%" text-anchor="middle">EST. 2018 · SARAJEVO</textPath>
+    </text>
+    <text font-family="Manrope, sans-serif" font-size="8" font-weight="700" letter-spacing="2.5" fill="#F8F6F2">
+      <textPath href="#hBot" startOffset="50%" text-anchor="middle">SUSHI · STATION · GROUP</textPath>
+    </text>
+    <!-- Center: 4.8 rating star -->
+    <text x="100" y="96" text-anchor="middle" font-family="Fraunces, serif" font-size="34" font-weight="600" fill="#C81E2C">4.82</text>
+    <text x="100" y="116" text-anchor="middle" font-family="Manrope, sans-serif" font-size="9" font-weight="700" letter-spacing="2" fill="#F8F6F2">KORPA.BA</text>
+    <text x="100" y="130" text-anchor="middle" font-family="Manrope, sans-serif" font-size="7" letter-spacing="1.5" fill="#F8F6F2" opacity="0.6">SUSHI STATION</text>
+  </svg>`;
+}
+
+/* ---------- STATE ---------- */
+let currentLang = "bs";
+let activeTab = MENU[0].key;
+
+/* ---------- RENDER: Logo SVGs ---------- */
+function renderLogos() {
+  // Small badge in nav (light variant on dark)
+  document.querySelectorAll("[data-logo-svg]").forEach(el => {
+    el.innerHTML = buildLogoSVG({ size: 42 });
+  });
+  // Stamp variants
+  document.querySelectorAll("[data-stamp-svg]").forEach(el => {
+    const v = el.dataset.stampVersion;
+    if (v === "hero")      el.innerHTML = buildHeroStampSVG();
+    else if (v === "small") el.innerHTML = buildLogoSVG({ size: 64 });
+    else if (v === "footer") el.innerHTML = buildLogoSVG({ size: 180 });
+  });
+}
+
+/* ---------- RENDER: Menu tabs + cards ---------- */
+function renderMenuTabs() {
+  const tabs = document.getElementById("menuTabs");
+  tabs.innerHTML = MENU.map(cat => `
+    <button class="menu-tab ${cat.key === activeTab ? "active" : ""}" data-tab="${cat.key}" role="tab">
+      ${cat.label[currentLang]}
+    </button>`).join("");
+  tabs.querySelectorAll(".menu-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeTab = btn.dataset.tab;
+      renderMenuTabs();
+      renderMenuGrid();
+    });
+  });
+}
+
+function renderMenuGrid() {
+  const grid = document.getElementById("menuGrid");
+  const cat = MENU.find(c => c.key === activeTab);
+  grid.innerHTML = cat.items.map((item, i) => `
+    <article class="menu-card" style="animation: slideDown 0.4s ${i * 0.06}s both ease;">
+      ${item.tag ? `<span class="item-tag">${item.tag[currentLang]}</span>` : ""}
+      <div class="menu-card-head">
+        <h3 class="item-name">${item.name[currentLang]}</h3>
+        <span class="item-price">${formatPrice(item.price)} KM</span>
+      </div>
+      <p class="item-desc">${item.desc[currentLang]}</p>
+    </article>`).join("");
+}
+
+function formatPrice(p) {
+  // Always one decimal if .5 etc., else integer
+  return Number.isInteger(p) ? p.toString() : p.toFixed(1);
+}
+
+/* ---------- RENDER: Hours table ---------- */
+function renderHours() {
+  const el = document.getElementById("hoursTable");
+  // Detect today's day index (0=Sun .. 6=Sat); our week runs Mon–Sun
+  const now = new Date();
+  const jsDay = now.getDay(); // 0=Sun
+  const isWeekday = jsDay >= 1 && jsDay <= 5;
+  el.innerHTML = `
+    <div class="row ${isWeekday ? "today" : ""}">
+      <span>${I18N.hours_weekday[currentLang]}</span><span>10:00 – 22:00</span>
+    </div>
+    <div class="row ${!isWeekday ? "today" : ""}">
+      <span>${I18N.hours_weekend[currentLang]}</span><span>10:00 – 22:00</span>
+    </div>`;
+}
+
+/* ---------- APPLY LANGUAGE ---------- */
+function applyLanguage(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+
+  // Text content
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.dataset.i18n;
+    if (I18N[key] && I18N[key][lang]) el.textContent = I18N[key][lang];
+  });
+  // HTML content (for headlines with <em>)
+  document.querySelectorAll("[data-i18n-html]").forEach(el => {
+    const key = el.dataset.i18nHtml;
+    if (I18N[key] && I18N[key][lang]) el.innerHTML = I18N[key][lang];
+  });
+
+  // Active state on all lang buttons (header + footer)
+  document.querySelectorAll("[data-lang-btn]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.langBtn === lang);
+  });
+
+  // Re-render dynamic bilingual content
+  renderMenuTabs();
+  renderMenuGrid();
+  renderHours();
+
+  // If the full menu modal is currently open, re-render its content in the new language
+  const fullmenuOverlay = document.getElementById("modal-fullmenu");
+  if (fullmenuOverlay && fullmenuOverlay.classList.contains("open")) {
+    renderFullMenu();
+  }
+}
+
+/* ---------- SCROLL REVEAL (IntersectionObserver) ---------- */
+function initReveal() {
+  const els = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) {
+    els.forEach(el => el.classList.add("in"));
+    return;
+  }
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add("in");
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -60px 0px" });
+  els.forEach(el => obs.observe(el));
+}
+
+/* ---------- HEADER SCROLL STATE ---------- */
+function initHeaderScroll() {
+  const header = document.getElementById("header");
+  const onScroll = () => {
+    header.classList.toggle("scrolled", window.scrollY > 24);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+}
+
+/* ---------- MOBILE MENU ---------- */
+function initMobileMenu() {
+  const burger = document.getElementById("burger");
+  const menu = document.getElementById("mobileMenu");
+  burger.addEventListener("click", () => {
+    const open = menu.classList.toggle("open");
+    burger.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  // Close on link click
+  menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+    menu.classList.remove("open");
+    burger.classList.remove("open");
+    burger.setAttribute("aria-expanded", "false");
+  }));
+}
+
+/* ---------- LANG TOGGLE ---------- */
+function initLangToggle() {
+  document.querySelectorAll("[data-lang-btn]").forEach(btn => {
+    btn.addEventListener("click", () => applyLanguage(btn.dataset.langBtn));
+  });
+}
+
+/* ---------- MODAL SYSTEM ---------- */
+/* Open by ID: openModal("order") or openModal("fullmenu") */
+function openModal(name) {
+  const overlay = document.getElementById("modal-" + name);
+  if (!overlay) return;
+  overlay.classList.add("open");
+  document.body.classList.add("modal-open");
+  // Focus first focusable element inside modal for accessibility
+  setTimeout(() => {
+    const focusable = overlay.querySelector("a, button, input, [tabindex]");
+    if (focusable) focusable.focus();
+  }, 50);
+  // Trap scroll lock is handled via body.modal-open CSS
+}
+
+function closeModal(overlay) {
+  overlay.classList.remove("open");
+  // Only release body scroll lock if no other modal is open
+  if (!document.querySelector(".modal-overlay.open")) {
+    document.body.classList.remove("modal-open");
+  }
+}
+
+/* Render the full menu inside the modal — all categories, all items */
+function renderFullMenu() {
+  const body = document.getElementById("fullMenuBody");
+  if (!body) return;
+  body.innerHTML = MENU.map(cat => `
+    <div class="fullmenu-cat">
+      <div class="fullmenu-cat-head">
+        <span class="cat-name">${cat.label[currentLang]}</span>
+        <span class="cat-rule"></span>
+      </div>
+      <ul class="fullmenu-list">
+        ${cat.items.map(item => `
+          <li class="fullmenu-item">
+            <div>
+              <div class="fm-name">
+                ${item.name[currentLang]}${item.tag ? `<span class="fm-tag">${item.tag[currentLang]}</span>` : ""}
+              </div>
+              <div class="fm-desc">${item.desc[currentLang]}</div>
+            </div>
+            <div class="fm-price">${formatPrice(item.price)} KM</div>
+          </li>`).join("")}
+      </ul>
+    </div>`).join("") +
+    `<div class="fullmenu-foot">
+      <a href="#order" class="btn btn-primary" data-modal="order">
+        <span data-i18n="fullmenu_order_cta">Naruči online</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>`;
+  // Re-apply i18n to the freshly rendered CTA + re-bind modal triggers
+  const ctaSpan = body.querySelector('[data-i18n="fullmenu_order_cta"]');
+  if (ctaSpan && I18N.fullmenu_order_cta) ctaSpan.textContent = I18N.fullmenu_order_cta[currentLang];
+  // Make the in-modal order CTA open the order modal instead of navigating
+  const orderCta = body.querySelector('[data-modal="order"]');
+  if (orderCta) {
+    orderCta.addEventListener("click", (e) => {
+      e.preventDefault();
+      closeModal(document.getElementById("modal-fullmenu"));
+      setTimeout(() => openModal("order"), 280);
+    });
+  }
+}
+
+function initModals() {
+  // 1) All anchors with href="#order" open the Order modal
+  document.querySelectorAll('a[href="#order"]').forEach(a => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      openModal("order");
+    });
+  });
+
+  // 2) Anything with [data-modal="fullmenu"] opens the Full Menu modal
+  document.querySelectorAll('[data-modal="fullmenu"]').forEach(a => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      renderFullMenu();
+      openModal("fullmenu");
+    });
+  });
+
+  // 3) Close buttons ([data-modal-close])
+  document.querySelectorAll("[data-modal-close]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      closeModal(btn.closest(".modal-overlay"));
+    });
+  });
+
+  // 4) Click outside modal content closes the modal
+  document.querySelectorAll(".modal-overlay").forEach(overlay => {
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closeModal(overlay);
+    });
+  });
+
+  // 5) ESC key closes any open modal
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      document.querySelectorAll(".modal-overlay.open").forEach(closeModal);
+    }
+  });
+}
+
+/* ---------- BOOT ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  renderLogos();
+  applyLanguage("bs");      // Default language: Bosnian
+  initReveal();
+  initHeaderScroll();
+  initMobileMenu();
+  initLangToggle();
+  initModals();
+});
+</script>
+</body>
+</html>

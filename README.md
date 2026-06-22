@@ -2,7 +2,14 @@ This file provides guidance when working with code in this repository. The READM
 
 # Project Notes
 
-<!-- Documentation for this specific project goes here. This will include both an articulation of what this project aims to accomplish as well as technical details about how it works. This means explaining the purpose of the project as a whole along with an overview of the design choices. -->
+Sushi Station Sarajevo is a polished one-page restaurant website for Koševo 17, Sarajevo. The final customer-facing page is kept as a standalone HTML file at `public/index-standalone.html` and the React root redirects to it, preserving the uploaded single-file design exactly while still using Zo Site publishing.
+
+Key implementation details:
+- Dark editorial sushi visual system: near-black background, warm cream cards, Sushi Station red accent, Fraunces/Manrope/Pacifico typography.
+- Bilingual BS/EN copy is handled inside the standalone page through the `I18N` object.
+- Primary actions are functional: menu anchors, language switcher, mobile menu, full-menu modal, order modal, phone link, Google Maps directions, Facebook/Instagram links, and direct Korpa partner link.
+- Verified public business details used in the page: Koševo 17, Sarajevo; phone `+387 60 33 88 438`; Korpa partner URL `https://www.korpa.ba/partner/sushi-station`; Instagram `@sushistation.sarajevo`; Facebook `sushistationsarajevo`.
+- Verification screenshots are kept in `KLIJENTI/sushi-station/verification/` for source QA, not as runtime assets.
 
 ---
 
